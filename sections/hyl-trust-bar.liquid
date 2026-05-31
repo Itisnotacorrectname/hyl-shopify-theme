@@ -1,0 +1,73 @@
+{% comment %}
+  HYL Trust Badges Bar
+{% endcomment %}
+
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    {% for block in section.blocks %}
+      <div class="trust-item" {{ block.shopify_attributes }}>
+        {% case block.settings.icon %}
+          {% when 'checkmark' %}
+            <svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/><rect x="1" y="1" width="22" height="22" rx="3"/></svg>
+          {% when 'shield' %}
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          {% when 'clock' %}
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          {% when 'tool' %}
+            <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          {% when 'shield-check' %}
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          {% else %}
+            <svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/><rect x="1" y="1" width="22" height="22" rx="3"/></svg>
+        {% endcase %}
+        {{ block.settings.text }}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "HYL Trust Bar",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "checkmark", "label": "Checkmark" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "clock", "label": "Clock" },
+            { "value": "tool", "label": "Tool" },
+            { "value": "shield-check", "label": "Shield with Check" }
+          ],
+          "default": "checkmark"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free Shipping"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HYL Trust Bar",
+      "blocks": [
+        { "type": "trust_item", "settings": { "icon": "checkmark", "text": "Free Shipping" } },
+        { "type": "trust_item", "settings": { "icon": "shield", "text": "CertiPUR-US Certified" } },
+        { "type": "trust_item", "settings": { "icon": "clock", "text": "100-Night Trial" } },
+        { "type": "trust_item", "settings": { "icon": "tool", "text": "Easy Assembly" } },
+        { "type": "trust_item", "settings": { "icon": "shield-check", "text": "10-Year Warranty" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

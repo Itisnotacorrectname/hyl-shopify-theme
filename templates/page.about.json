@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "hyl-page-content",
+      "settings": {
+        "show_title": true,
+        "eyebrow": "Our Story",
+        "subtitle": "Quality sleep should never be a luxury."
+      }
+    }
+  },
+  "order": ["main"]
+}

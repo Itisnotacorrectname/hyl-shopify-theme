@@ -1,0 +1,71 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "HYL Dawn Custom",
+    "theme_version": "1.0.0",
+    "theme_author": "HYL",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "HYL Brand Settings",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand Colors"
+      },
+      {
+        "type": "color",
+        "id": "hyl_color_navy",
+        "label": "Navy (Primary Dark)",
+        "default": "#1a2332"
+      },
+      {
+        "type": "color",
+        "id": "hyl_color_navy_light",
+        "label": "Navy Light",
+        "default": "#243044"
+      },
+      {
+        "type": "color",
+        "id": "hyl_color_gold",
+        "label": "Gold (Accent)",
+        "default": "#c8a45e"
+      },
+      {
+        "type": "color",
+        "id": "hyl_color_gold_light",
+        "label": "Gold Light",
+        "default": "#d4b876"
+      },
+      {
+        "type": "color",
+        "id": "hyl_color_off_white",
+        "label": "Off White (Background)",
+        "default": "#f7f6f3"
+      },
+      {
+        "type": "color",
+        "id": "hyl_color_gray_800",
+        "label": "Dark Gray (Body Text)",
+        "default": "#3a3832"
+      },
+      {
+        "type": "header",
+        "content": "Typography"
+      },
+      {
+        "type": "font_picker",
+        "id": "hyl_font_body",
+        "label": "Body Font",
+        "default": "dm_sans_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "hyl_font_display",
+        "label": "Display / Heading Font",
+        "default": "dm_serif_display_n4"
+      }
+    ]
+  }
+]

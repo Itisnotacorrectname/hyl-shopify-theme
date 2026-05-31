@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "hyl-page-faq",
+      "settings": {
+        "eyebrow": "Support",
+        "subtitle": "Find answers to common questions about our products, shipping, returns, and more."
+      }
+    }
+  },
+  "order": ["main"]
+}

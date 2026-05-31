@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "hyl-page-content",
+      "settings": {
+        "show_title": true,
+        "eyebrow": "Legal",
+        "subtitle": ""
+      }
+    }
+  },
+  "order": ["main"]
+}

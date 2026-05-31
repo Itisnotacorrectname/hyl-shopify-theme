@@ -1,0 +1,179 @@
+{{ 'hyl-custom.css' | asset_url | stylesheet_tag }}
+
+<div class="hyl-page hyl-contact">
+  <div class="container">
+    <div class="hyl-page-header">
+      <div class="section-label">Get in Touch</div>
+      <h1 class="section-title">{{ page.title }}</h1>
+      <p class="section-subtitle">{{ section.settings.subtitle | default: "Have a question? We're here to help. Reach out and our team will get back to you within 24 hours." }}</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <h3>Customer Service</h3>
+          <a href="mailto:{{ section.settings.support_email | default: 'support@hyl-home.com' }}">{{ section.settings.support_email | default: 'support@hyl-home.com' }}</a>
+          <p>Orders, returns, product questions</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg>
+          </div>
+          <h3>B2B &amp; Wholesale</h3>
+          <a href="mailto:{{ section.settings.wholesale_email | default: 'wholesale@hyl-home.com' }}">{{ section.settings.wholesale_email | default: 'wholesale@hyl-home.com' }}</a>
+          <p>Bulk pricing, account setup, partnerships</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>Business Hours</h3>
+          <p><strong>Mon – Fri</strong></p>
+          <p>9:00 AM – 6:00 PM ET</p>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <h2>Send Us a Message</h2>
+        {% form 'contact' %}
+          {% if form.posted_successfully? %}
+            <div class="form-success">Thank you! We'll get back to you within 24 hours.</div>
+          {% endif %}
+          {% if form.errors %}
+            <div class="form-error">{{ form.errors | default_errors }}</div>
+          {% endif %}
+          <div class="form-row">
+            <div class="form-field">
+              <label for="contact-name">Name *</label>
+              <input type="text" id="contact-name" name="contact[name]" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-email">Email *</label>
+              <input type="email" id="contact-email" name="contact[email]" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="contact-subject">Subject</label>
+            <select id="contact-subject" name="contact[subject]">
+              <option value="Order Question">Order Question</option>
+              <option value="Product Inquiry">Product Inquiry</option>
+              <option value="Return / Refund">Return / Refund</option>
+              <option value="Warranty Claim">Warranty Claim</option>
+              <option value="B2B / Wholesale">B2B / Wholesale</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="contact-body">Message *</label>
+            <textarea id="contact-body" name="contact[body]" rows="6" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-navy">Send Message</button>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hyl-contact { padding: 120px 0 80px; }
+  .hyl-contact .hyl-page-header { max-width: 720px; margin-bottom: 56px; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; }
+  .contact-cards { display: flex; flex-direction: column; gap: 20px; }
+  .contact-card {
+    background: var(--off-white, #f7f6f3);
+    border-radius: 8px;
+    padding: 28px;
+  }
+  .contact-icon { color: var(--gold, #c8a45e); margin-bottom: 12px; }
+  .contact-card h3 {
+    font-size: 1.05rem;
+    color: var(--navy, #1a2332);
+    margin-bottom: 6px;
+  }
+  .contact-card a {
+    color: var(--gold, #c8a45e);
+    font-weight: 600;
+    font-size: .95rem;
+  }
+  .contact-card p {
+    font-size: .88rem;
+    color: var(--gray-600, #6b6860);
+    margin-top: 4px;
+  }
+  .contact-form-wrap h2 {
+    font-family: var(--font-display, 'DM Serif Display', serif);
+    font-size: 1.5rem;
+    color: var(--navy, #1a2332);
+    margin-bottom: 24px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-field { margin-bottom: 18px; }
+  .form-field label {
+    display: block;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--navy, #1a2332);
+    margin-bottom: 6px;
+  }
+  .form-field input, .form-field select, .form-field textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--gray-200, #e2e0db);
+    border-radius: 4px;
+    font-family: var(--font-body, 'DM Sans', sans-serif);
+    font-size: .95rem;
+    transition: border-color .2s;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+    outline: none;
+    border-color: var(--gold, #c8a45e);
+  }
+  .form-success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 14px 18px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .form-error {
+    background: #fbe9e7;
+    color: #c62828;
+    padding: 14px 18px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "HYL Contact Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Have a question? We're here to help. Reach out and our team will get back to you within 24 hours."
+    },
+    {
+      "type": "text",
+      "id": "support_email",
+      "label": "Support email",
+      "default": "support@hyl-home.com"
+    },
+    {
+      "type": "text",
+      "id": "wholesale_email",
+      "label": "Wholesale email",
+      "default": "wholesale@hyl-home.com"
+    }
+  ]
+}
+{% endschema %}

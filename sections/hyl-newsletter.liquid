@@ -1,0 +1,90 @@
+{% comment %}
+  HYL Newsletter Signup Section
+{% endcomment %}
+
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter-inner fade-up">
+      <div class="section-label">{{ section.settings.label }}</div>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.subtext }}</p>
+      {% form 'customer' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="newsletter-form">
+          <input
+            type="email"
+            name="contact[email]"
+            placeholder="{{ section.settings.placeholder }}"
+            required
+            autocomplete="email"
+            {% if form.posted_successfully? %}
+              value=""
+            {% endif %}
+          >
+          <button type="submit" class="btn btn-navy">{{ section.settings.button_text }}</button>
+        </div>
+        {% if form.posted_successfully? %}
+          <p style="padding:14px;color:var(--gold);font-weight:600">{{ section.settings.success_message }}</p>
+        {% endif %}
+        {% if form.errors %}
+          <p style="padding:14px;color:#e74c3c;font-weight:600">{{ form.errors | default_errors }}</p>
+        {% endif %}
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "HYL Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section Label",
+      "default": "Stay in Touch"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get 10% Off Your First Order"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Subscribe to our newsletter for exclusive deals, new product launches, and sleep tips delivered to your inbox."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Input Placeholder",
+      "default": "Enter your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success Message",
+      "default": "Thank you! Check your inbox for your discount code."
+    },
+    {
+      "type": "text",
+      "id": "discount_text",
+      "label": "Discount Text (for reference)",
+      "default": "10% off first order"
+    }
+  ],
+  "presets": [
+    {
+      "name": "HYL Newsletter"
+    }
+  ]
+}
+{% endschema %}

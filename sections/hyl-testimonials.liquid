@@ -1,0 +1,149 @@
+{% comment %}
+  HYL Testimonials / Customer Reviews Section
+{% endcomment %}
+
+<section class="testimonials" id="reviews">
+  <div class="container">
+    <div class="testimonials-header fade-up">
+      <div class="section-label">{{ section.settings.label }}</div>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+    <div class="reviews-grid">
+      {% for block in section.blocks %}
+        <div class="review-card fade-up" {{ block.shopify_attributes }}>
+          <div class="review-stars">
+            {% assign rating = block.settings.rating | default: 5 %}
+            {% for i in (1..rating) %}
+              <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg>
+            {% endfor %}
+          </div>
+          <blockquote>"{{ block.settings.quote }}"</blockquote>
+          <div class="review-author">
+            <div class="review-avatar">{{ block.settings.author_initials }}</div>
+            <div class="review-meta">
+              <div class="name">{{ block.settings.author_name }}</div>
+              <div class="detail">{{ block.settings.product }}</div>
+              {% if block.settings.verified %}
+                <div class="review-verified">Verified Buyer</div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "HYL Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section Label",
+      "default": "Reviews"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What Our Customers Say"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Real feedback from real sleepers who made the switch to HYL."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Great product, highly recommend!"
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author Name",
+          "default": "Jane D."
+        },
+        {
+          "type": "text",
+          "id": "author_initials",
+          "label": "Author Initials",
+          "default": "JD"
+        },
+        {
+          "type": "text",
+          "id": "product",
+          "label": "Product Purchased",
+          "default": "Queen Memory Foam Mattress"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating (Stars)",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified Buyer",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HYL Testimonials",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "quote": "Best mattress I've bought under $200. The green tea memory foam keeps cool through the night, and it arrived compressed in a box — super easy to set up. My back pain is noticeably better after two weeks.",
+            "author_name": "James M.",
+            "author_initials": "JM",
+            "product": "Queen Memory Foam Mattress",
+            "rating": 5,
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "Bought the loft bed with stairs for my daughter's dorm. It's incredibly sturdy — no wobble at all. The storage stairs are genius for a small space. Assembly took about an hour with two people.",
+            "author_name": "Sarah R.",
+            "author_initials": "SR",
+            "product": "Twin Loft Bed with Stairs",
+            "rating": 5,
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "We furnished 12 units in our Airbnb property with HYL mattresses and bed frames. The wholesale team was responsive, pricing was fair, and everything shipped on time. Will definitely reorder for our next property.",
+            "author_name": "David K.",
+            "author_initials": "DK",
+            "product": "B2B — Property Manager",
+            "rating": 5,
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

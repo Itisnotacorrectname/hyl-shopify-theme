@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYL Shopify 主题文件 — 使用指南</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1a1a1a;line-height:1.7;max-width:880px;margin:0 auto;padding:40px 24px 80px;background:#fff}
+h1{font-size:1.8rem;margin-bottom:4px;color:#1a2332}
+.subtitle{color:#888;font-size:.9rem;margin-bottom:40px}
+h2{font-size:1.4rem;color:#1a2332;margin-top:48px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid #e2e0db}
+h3{font-size:1.1rem;color:#1a2332;margin-top:28px;margin-bottom:10px}
+p{margin-bottom:12px;font-size:.95rem}
+code{background:#f5f3ef;padding:2px 8px;border-radius:3px;font-size:.88rem;color:#c8a45e;font-family:"SF Mono",Consolas,monospace}
+pre{background:#1a2332;color:#e2e0db;padding:20px;border-radius:6px;overflow-x:auto;margin:12px 0 20px;font-size:.85rem;line-height:1.6}
+pre code{background:none;color:inherit;padding:0}
+ol,ul{margin-bottom:14px;padding-left:28px}
+li{margin-bottom:8px;font-size:.95rem}
+table{width:100%;border-collapse:collapse;margin:16px 0 24px}
+th,td{text-align:left;padding:10px 14px;border:1px solid #e2e0db;font-size:.9rem}
+th{background:#f5f3ef;font-weight:600;color:#1a2332}
+.tip{background:#fdf6e3;border-left:4px solid #c8a45e;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0;font-size:.9rem}
+.warn{background:#fbe9e7;border-left:4px solid #e74c3c;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0;font-size:.9rem}
+.step{background:#f5f3ef;border-radius:8px;padding:24px;margin:16px 0}
+.step-num{display:inline-block;background:#1a2332;color:#c8a45e;width:28px;height:28px;border-radius:50%;text-align:center;line-height:28px;font-weight:700;font-size:.85rem;margin-right:8px}
+.file-tree{font-family:"SF Mono",Consolas,monospace;font-size:.85rem;background:#f5f3ef;padding:20px 24px;border-radius:6px;margin:12px 0 20px;line-height:2}
+</style>
+</head>
+<body>
+
+<h1>HYL Shopify 主题文件 — 使用指南</h1>
+<p class="subtitle">完整的文件说明和安装步骤</p>
+
+<!-- ========== FILE STRUCTURE ========== -->
+<h2>一、文件目录结构</h2>
+
+<div class="file-tree">
+hyl-shopify-theme/<br>
+├── <strong>assets/</strong><br>
+│&nbsp;&nbsp; └── hyl-custom.css <em>— 全局自定义样式</em><br>
+├── <strong>config/</strong><br>
+│&nbsp;&nbsp; └── settings_schema.json <em>— 主题颜色/字体设置</em><br>
+├── <strong>sections/</strong><br>
+│&nbsp;&nbsp; ├── hyl-hero.liquid <em>— 首页 Hero 横幅</em><br>
+│&nbsp;&nbsp; ├── hyl-trust-bar.liquid <em>— 信任标识栏</em><br>
+│&nbsp;&nbsp; ├── hyl-categories.liquid <em>— 品类导航网格</em><br>
+│&nbsp;&nbsp; ├── hyl-featured-products.liquid <em>— 热门产品</em><br>
+│&nbsp;&nbsp; ├── hyl-b2b.liquid <em>— B2B 批发板块</em><br>
+│&nbsp;&nbsp; ├── hyl-testimonials.liquid <em>— 客户评价</em><br>
+│&nbsp;&nbsp; ├── hyl-newsletter.liquid <em>— 邮件订阅</em><br>
+│&nbsp;&nbsp; ├── hyl-page-content.liquid <em>— 通用内容页模板</em><br>
+│&nbsp;&nbsp; ├── hyl-page-faq.liquid <em>— FAQ 手风琴页面</em><br>
+│&nbsp;&nbsp; └── hyl-page-contact.liquid <em>— 联系我们（含表单）</em><br>
+├── <strong>snippets/</strong><br>
+│&nbsp;&nbsp; └── hyl-header.liquid <em>— 顶部导航栏</em><br>
+├── <strong>templates/</strong><br>
+│&nbsp;&nbsp; ├── index.json <em>— 首页模板</em><br>
+│&nbsp;&nbsp; ├── page.about.json<br>
+│&nbsp;&nbsp; ├── page.faq.json<br>
+│&nbsp;&nbsp; ├── page.shipping-policy.json<br>
+│&nbsp;&nbsp; ├── page.return-policy.json<br>
+│&nbsp;&nbsp; ├── page.warranty.json<br>
+│&nbsp;&nbsp; ├── page.privacy-policy.json<br>
+│&nbsp;&nbsp; ├── page.terms-of-service.json<br>
+│&nbsp;&nbsp; └── page.contact.json<br>
+└── <strong>page-content/</strong> <em>— 可直接粘贴的页面 HTML 内容</em><br>
+&nbsp;&nbsp;&nbsp; ├── about-us.html<br>
+&nbsp;&nbsp;&nbsp; ├── shipping-policy.html<br>
+&nbsp;&nbsp;&nbsp; ├── return-policy.html<br>
+&nbsp;&nbsp;&nbsp; ├── warranty.html<br>
+&nbsp;&nbsp;&nbsp; ├── privacy-policy.html<br>
+&nbsp;&nbsp;&nbsp; └── terms-of-service.html
+</div>
+
+<!-- ========== INSTALL SECTIONS ========== -->
+<h2>二、安装主题文件（代码方式）</h2>
+
+<p>以下操作基于 <strong>Dawn 主题</strong>（Shopify 默认免费主题）。其他主题也兼容，但可能需要微调。</p>
+
+<div class="step">
+<p><span class="step-num">1</span><strong>进入主题代码编辑器</strong></p>
+<p>Shopify 后台 → Online Store → Themes → 点击当前主题的 <code>...</code> → <strong>Edit code</strong></p>
+</div>
+
+<div class="step">
+<p><span class="step-num">2</span><strong>上传 CSS 文件</strong></p>
+<p>在左侧找到 <code>Assets</code> 文件夹 → 点击 <strong>Add a new asset</strong> → 上传 <code>hyl-custom.css</code></p>
+</div>
+
+<div class="step">
+<p><span class="step-num">3</span><strong>上传 Snippet 文件</strong></p>
+<p>在左侧找到 <code>Snippets</code> 文件夹 → 点击 <strong>Add a new snippet</strong> → 命名为 <code>hyl-header</code> → 把 <code>snippets/hyl-header.liquid</code> 的内容粘贴进去 → 保存</p>
+</div>
+
+<div class="step">
+<p><span class="step-num">4</span><strong>上传 Section 文件</strong></p>
+<p>在左侧找到 <code>Sections</code> 文件夹 → 逐个点击 <strong>Add a new section</strong>：</p>
+<ol>
+<li>命名为 <code>hyl-hero</code>，粘贴 <code>sections/hyl-hero.liquid</code> 的内容</li>
+<li>命名为 <code>hyl-trust-bar</code>，粘贴对应文件内容</li>
+<li>命名为 <code>hyl-categories</code>，粘贴对应文件内容</li>
+<li>命名为 <code>hyl-featured-products</code>，粘贴对应文件内容</li>
+<li>命名为 <code>hyl-b2b</code>，粘贴对应文件内容</li>
+<li>命名为 <code>hyl-testimonials</code>，粘贴对应文件内容</li>
+<li>命名为 <code>hyl-newsletter</code>，粘贴对应文件内容</li>
+<li>命名为 <code>hyl-page-content</code>，粘贴对应文件内容</li>
+<li>命名为 <code>hyl-page-faq</code>，粘贴对应文件内容</li>
+<li>命名为 <code>hyl-page-contact</code>，粘贴对应文件内容</li>
+</ol>
+</div>
+
+<div class="step">
+<p><span class="step-num">5</span><strong>上传 Template 文件</strong></p>
+<p>在左侧找到 <code>Templates</code> 文件夹 → 逐个点击 <strong>Add a new template</strong>：</p>
+<ul>
+<li>选择类型 <code>page</code>，命名为 <code>about</code> → 粘贴 <code>templates/page.about.json</code> 的内容</li>
+<li>同样的方式创建：<code>faq</code>、<code>shipping-policy</code>、<code>return-policy</code>、<code>warranty</code>、<code>privacy-policy</code>、<code>terms-of-service</code>、<code>contact</code></li>
+</ul>
+<p>对于首页模板 <code>index.json</code>：找到已有的 <code>templates/index.json</code> → <strong>用我们的内容替换</strong>（建议先备份原内容）</p>
+</div>
+
+<div class="warn">
+<strong>注意：</strong>替换 <code>index.json</code> 会覆盖现有首页布局。建议先在测试主题（副本）上操作，确认效果后再应用到正式主题。操作路径：Themes → 点主题的 <code>...</code> → Duplicate → 在副本上编辑。
+</div>
+
+<!-- ========== CREATE PAGES ========== -->
+<h2>三、创建品牌文案页面</h2>
+
+<div class="step">
+<p><span class="step-num">1</span><strong>创建页面</strong></p>
+<p>Shopify 后台 → Online Store → Pages → <strong>Add page</strong></p>
+</div>
+
+<div class="step">
+<p><span class="step-num">2</span><strong>按以下信息创建各页面</strong></p>
+</div>
+
+<table>
+<thead>
+<tr><th>页面标题 (Title)</th><th>Handle (URL)</th><th>Template</th><th>内容来源</th></tr>
+</thead>
+<tbody>
+<tr><td>About Us</td><td>about</td><td>page.about</td><td>page-content/about-us.html</td></tr>
+<tr><td>FAQ</td><td>faq</td><td>page.faq</td><td>在主题编辑器中通过 blocks 添加</td></tr>
+<tr><td>Shipping Policy</td><td>shipping-policy</td><td>page.shipping-policy</td><td>page-content/shipping-policy.html</td></tr>
+<tr><td>Return & Refund Policy</td><td>return-policy</td><td>page.return-policy</td><td>page-content/return-policy.html</td></tr>
+<tr><td>Warranty Policy</td><td>warranty</td><td>page.warranty</td><td>page-content/warranty.html</td></tr>
+<tr><td>Privacy Policy</td><td>privacy-policy</td><td>page.privacy-policy</td><td>page-content/privacy-policy.html</td></tr>
+<tr><td>Terms of Service</td><td>terms-of-service</td><td>page.terms-of-service</td><td>page-content/terms-of-service.html</td></tr>
+<tr><td>Contact Us</td><td>contact</td><td>page.contact</td><td>表单由 section 自动生成</td></tr>
+</tbody>
+</table>
+
+<h3>内容粘贴方法（About Us 为例）</h3>
+<ol>
+<li>创建页面，标题填 <code>About Us</code></li>
+<li>在内容编辑器中点击右上角 <code>&lt;/&gt;</code> 按钮切换到 <strong>HTML 模式</strong></li>
+<li>打开 <code>page-content/about-us.html</code>，复制全部内容</li>
+<li>粘贴到编辑器中</li>
+<li>在页面右侧 Theme template 下拉框选择 <code>page.about</code></li>
+<li>保存</li>
+</ol>
+
+<h3>FAQ 页面（特殊处理）</h3>
+<p>FAQ 使用手风琴（Accordion）效果，不是粘贴 HTML，而是通过主题编辑器添加：</p>
+<ol>
+<li>创建页面，标题填 <code>FAQ</code>，Template 选 <code>page.faq</code>，保存</li>
+<li>回到 Online Store → Themes → <strong>Customize</strong></li>
+<li>顶部下拉菜单选择 Pages → FAQ</li>
+<li>左侧面板中会看到 "HYL FAQ Page" section</li>
+<li>点击 <strong>Add block</strong>，依次添加：
+<ul>
+<li><strong>Category Heading</strong>：输入分类名（如 "Shipping"）</li>
+<li><strong>FAQ Item</strong>：输入 Question 和 Answer</li>
+</ul>
+</li>
+<li>参照 <code>hyl-brand-copy.html</code> 中的 FAQ 内容，逐条添加 17 个问题</li>
+<li>保存</li>
+</ol>
+
+<h3>Contact Us 页面</h3>
+<p>Contact 页面自带联系表单，不需要粘贴内容：</p>
+<ol>
+<li>创建页面，标题填 <code>Contact Us</code>，Template 选 <code>page.contact</code>，保存</li>
+<li>在主题 Customize 中可以修改邮箱地址和描述文字</li>
+</ol>
+
+<!-- ========== IMPORT PRODUCTS ========== -->
+<h2>四、导入产品 CSV</h2>
+
+<div class="step">
+<p><span class="step-num">1</span>Shopify 后台 → Products → <strong>Import</strong></p>
+<p><span class="step-num">2</span>上传 <code>hyl_shopify_products.csv</code></p>
+<p><span class="step-num">3</span>预览导入内容，确认 19 个产品 → 点击 <strong>Import products</strong></p>
+</div>
+
+<div class="tip">
+<strong>提示：</strong>导入后记得在 Shopify 后台手动创建一个 Collection（如命名为 "Bestsellers" 或 "All Products"），把产品加入其中。首页的 "Featured Products" section 需要选择一个 Collection 来展示产品。
+</div>
+
+<!-- ========== FEATURED PRODUCTS ========== -->
+<h2>五、配置首页热门产品</h2>
+
+<ol>
+<li>导入产品后，进入 Products → Collections → <strong>Create collection</strong></li>
+<li>命名为 <code>Bestsellers</code>，手动选择 4-8 个热门产品</li>
+<li>进入 Online Store → Themes → <strong>Customize</strong></li>
+<li>在首页编辑器中找到 "HYL Featured Products" section</li>
+<li>在设置中选择刚创建的 <code>Bestsellers</code> collection</li>
+<li>保存</li>
+</ol>
+
+<!-- ========== B2B SETUP ========== -->
+<h2>六、B2B 定价设置</h2>
+
+<h3>方案 A：Shopify Plus（推荐）</h3>
+<p>如果你的店铺是 Shopify Plus 计划：</p>
+<ol>
+<li>后台 → Customers → <strong>Companies</strong> → 创建 B2B 公司</li>
+<li>进入 Products → 选择产品 → 在 "Price lists" 中为 B2B 客户组设置专属价格</li>
+<li>可以按 <code>b2b-eligible</code> tag 批量筛选产品</li>
+</ol>
+
+<h3>方案 B：标准版 Shopify + App</h3>
+<p>使用第三方 App 实现 B2B 定价：</p>
+<ul>
+<li><strong>Wholesale Pricing Discount B2B</strong>（推荐）— 按客户 tag 设置折扣</li>
+<li><strong>Bold Custom Pricing</strong> — 灵活定价规则</li>
+<li><strong>SparkLayer B2B</strong> — 完整 B2B 订购系统</li>
+</ul>
+<p>基本流程：安装 App → 创建批发客户组 → 按 tag 或 collection 配置批发价 → B2B 客户登录后自动看到专属价格</p>
+
+<!-- ========== NAVIGATION ========== -->
+<h2>七、配置导航菜单</h2>
+
+<p>Shopify 后台 → Online Store → Navigation</p>
+
+<h3>Main menu（顶部导航）</h3>
+<table>
+<thead><tr><th>菜单名称</th><th>链接</th></tr></thead>
+<tbody>
+<tr><td>Shop</td><td>/collections/all</td></tr>
+<tr><td>&nbsp;&nbsp;├ Mattresses</td><td>/collections/mattresses</td></tr>
+<tr><td>&nbsp;&nbsp;├ Bed Frames</td><td>/collections/bed-frames</td></tr>
+<tr><td>&nbsp;&nbsp;├ Loft Beds</td><td>/collections/loft-beds</td></tr>
+<tr><td>&nbsp;&nbsp;├ Bunk Beds</td><td>/collections/bunk-beds</td></tr>
+<tr><td>&nbsp;&nbsp;└ Folding Beds</td><td>/collections/folding-beds</td></tr>
+<tr><td>About</td><td>/pages/about</td></tr>
+<tr><td>B2B / Wholesale</td><td>/pages/contact（或 #b2b 锚点）</td></tr>
+<tr><td>Contact</td><td>/pages/contact</td></tr>
+</tbody>
+</table>
+
+<h3>Footer menu（底部导航）</h3>
+<table>
+<thead><tr><th>菜单名称</th><th>链接</th></tr></thead>
+<tbody>
+<tr><td>FAQ</td><td>/pages/faq</td></tr>
+<tr><td>Shipping Policy</td><td>/pages/shipping-policy</td></tr>
+<tr><td>Return & Refund</td><td>/pages/return-policy</td></tr>
+<tr><td>Warranty</td><td>/pages/warranty</td></tr>
+<tr><td>Privacy Policy</td><td>/pages/privacy-policy</td></tr>
+<tr><td>Terms of Service</td><td>/pages/terms-of-service</td></tr>
+</tbody>
+</table>
+
+<!-- ========== CHECKLIST ========== -->
+<h2>八、上线前检查清单</h2>
+
+<ol>
+<li>☐ 所有 section 文件已上传到主题代码</li>
+<li>☐ hyl-custom.css 已上传到 Assets</li>
+<li>☐ index.json 已替换（首页模板）</li>
+<li>☐ 19 个产品已通过 CSV 导入</li>
+<li>☐ 至少创建一个 Collection（Bestsellers）并关联到首页</li>
+<li>☐ 8 个品牌页面已创建并绑定正确的 Template</li>
+<li>☐ 导航菜单已配置（Main menu + Footer menu）</li>
+<li>☐ 产品图片检查（如 Amazon 图片无法加载，需下载后上传到 Shopify）</li>
+<li>☐ 支付网关已配置（Shopify Payments / Stripe / PayPal）</li>
+<li>☐ 域名已绑定</li>
+<li>☐ B2B 定价方案已选定并配置</li>
+<li>☐ Google Analytics / Meta Pixel 已安装</li>
+<li>☐ 移动端浏览测试通过</li>
+</ol>
+
+<div class="tip">
+<strong>关于产品图片：</strong>CSV 中的图片链接指向 Amazon CDN。Shopify 导入时会自动下载这些图片。如果部分图片无法加载（Amazon 可能限制外部引用），你需要手动下载图片后在 Shopify 产品页面重新上传。
+</div>
+
+</body>
+</html>

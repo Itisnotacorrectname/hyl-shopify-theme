@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "hyl-page-content",
+      "settings": {
+        "show_title": true,
+        "eyebrow": "Policies",
+        "subtitle": "Free shipping on all orders to the continental United States."
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,138 @@
+{{ 'hyl-custom.css' | asset_url | stylesheet_tag }}
+
+<div class="hyl-page hyl-faq">
+  <div class="container">
+    <div class="hyl-page-header">
+      <div class="section-label">{{ section.settings.eyebrow | default: "Support" }}</div>
+      <h1 class="section-title">{{ page.title }}</h1>
+      <p class="section-subtitle">{{ section.settings.subtitle | default: "Find answers to common questions about our products, shipping, returns, and more." }}</p>
+    </div>
+
+    {% for block in section.blocks %}
+      {% if block.type == 'category' %}
+        <h2 class="faq-category">{{ block.settings.title }}</h2>
+      {% elsif block.type == 'question' %}
+        <div class="faq-accordion" {{ block.shopify_attributes }}>
+          <button class="faq-toggle" onclick="this.parentElement.classList.toggle('open')">
+            <span>{{ block.settings.question }}</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="4" x2="10" y2="16" class="faq-v"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
+          </button>
+          <div class="faq-answer">{{ block.settings.answer }}</div>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    {% comment %} Fallback: render page content if no blocks are defined {% endcomment %}
+    {% if section.blocks.size == 0 %}
+      <div class="hyl-page-body">{{ page.content }}</div>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  .hyl-faq { padding: 120px 0 80px; }
+  .hyl-faq .hyl-page-header { max-width: 720px; margin-bottom: 48px; }
+  .faq-category {
+    font-family: var(--font-display, 'DM Serif Display', serif);
+    font-size: 1.4rem;
+    color: var(--navy, #1a2332);
+    margin-top: 48px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--gray-200, #e2e0db);
+  }
+  .faq-category:first-of-type { margin-top: 0; }
+  .faq-accordion {
+    max-width: 720px;
+    border-bottom: 1px solid var(--gray-200, #e2e0db);
+  }
+  .faq-toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body, 'DM Sans', sans-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy, #1a2332);
+    text-align: left;
+    gap: 16px;
+  }
+  .faq-toggle svg { flex-shrink: 0; color: var(--gold, #c8a45e); transition: transform .3s; }
+  .faq-accordion.open .faq-toggle svg { transform: rotate(45deg); }
+  .faq-v { transition: opacity .2s; }
+  .faq-accordion.open .faq-v { opacity: 0; }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease, padding .35s ease;
+    font-size: .95rem;
+    line-height: 1.8;
+    color: var(--gray-600, #6b6860);
+  }
+  .faq-accordion.open .faq-answer {
+    max-height: 600px;
+    padding-bottom: 20px;
+  }
+  .faq-answer a { color: var(--gold, #c8a45e); }
+  .faq-answer ul { padding-left: 20px; margin-top: 8px; }
+  .faq-answer li { margin-bottom: 4px; }
+</style>
+
+{% schema %}
+{
+  "name": "HYL FAQ Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Support"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Find answers to common questions about our products, shipping, returns, and more."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category title"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HYL FAQ Page"
+    }
+  ]
+}
+{% endschema %}

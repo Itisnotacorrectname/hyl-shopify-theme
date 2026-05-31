@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "hyl-page-content",
+      "settings": {
+        "show_title": true,
+        "eyebrow": "Policies",
+        "subtitle": "We stand behind every product we sell."
+      }
+    }
+  },
+  "order": ["main"]
+}

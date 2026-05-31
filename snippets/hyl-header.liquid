@@ -1,0 +1,50 @@
+{% comment %}
+  HYL Header Snippet - Sticky navigation with logo, nav links, cart icon, and mobile menu
+{% endcomment %}
+
+{{ 'hyl-custom.css' | asset_url | stylesheet_tag }}
+
+<header class="header header--top" id="header">
+  <div class="header-inner">
+    <a href="/" class="logo">HY<span>L</span></a>
+    <nav class="nav">
+      <a href="/collections">Shop</a>
+      <a href="/pages/about">About</a>
+      <a href="/pages/wholesale">B2B / Wholesale</a>
+      <a href="/pages/contact">Contact</a>
+      <a href="/cart" class="nav-cart">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="nav-cart-count">{{ cart.item_count }}</span>
+      </a>
+    </nav>
+    <button class="menu-toggle" onclick="document.getElementById('mobileMenu').classList.toggle('active')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/collections" onclick="this.parentElement.classList.remove('active')">Shop</a>
+  <a href="/pages/about" onclick="this.parentElement.classList.remove('active')">About</a>
+  <a href="/pages/wholesale" onclick="this.parentElement.classList.remove('active')">B2B / Wholesale</a>
+  <a href="/pages/contact" onclick="this.parentElement.classList.remove('active')">Contact</a>
+</div>
+
+<script>
+// Header scroll effect
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('header--scrolled', window.scrollY > 60);
+  header.classList.toggle('header--top', window.scrollY <= 60);
+});
+
+// Scroll reveal animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>

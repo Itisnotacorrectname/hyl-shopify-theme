@@ -1,0 +1,97 @@
+{{ 'hyl-custom.css' | asset_url | stylesheet_tag }}
+
+<div class="hyl-page">
+  <div class="container">
+    {% if section.settings.show_title %}
+      <div class="hyl-page-header">
+        {% if section.settings.eyebrow != blank %}
+          <div class="section-label">{{ section.settings.eyebrow }}</div>
+        {% endif %}
+        <h1 class="section-title">{{ page.title }}</h1>
+        {% if section.settings.subtitle != blank %}
+          <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+    <div class="hyl-page-body">
+      {{ page.content }}
+    </div>
+  </div>
+</div>
+
+<style>
+  .hyl-page { padding: 120px 0 80px; }
+  .hyl-page-header { max-width: 720px; margin-bottom: 48px; }
+  .hyl-page-body {
+    max-width: 720px;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--gray-800, #3a3832);
+  }
+  .hyl-page-body h2 {
+    font-family: var(--font-display, 'DM Serif Display', serif);
+    font-size: 1.6rem;
+    color: var(--navy, #1a2332);
+    margin-top: 48px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gray-200, #e2e0db);
+  }
+  .hyl-page-body h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--navy, #1a2332);
+    margin-top: 32px;
+    margin-bottom: 10px;
+  }
+  .hyl-page-body p { margin-bottom: 16px; }
+  .hyl-page-body ul, .hyl-page-body ol {
+    margin-bottom: 16px;
+    padding-left: 24px;
+  }
+  .hyl-page-body li { margin-bottom: 8px; }
+  .hyl-page-body a { color: var(--gold, #c8a45e); text-decoration: underline; }
+  .hyl-page-body a:hover { color: var(--gold-light, #d4b876); }
+  .hyl-page-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+  }
+  .hyl-page-body th, .hyl-page-body td {
+    text-align: left;
+    padding: 12px 16px;
+    border: 1px solid var(--gray-200, #e2e0db);
+    font-size: 0.95rem;
+  }
+  .hyl-page-body th {
+    background: var(--off-white, #f7f6f3);
+    font-weight: 600;
+    color: var(--navy, #1a2332);
+  }
+  .hyl-page-body strong { color: var(--navy, #1a2332); }
+  .hyl-page-body em { color: var(--gray-600, #6b6860); }
+</style>
+
+{% schema %}
+{
+  "name": "HYL Page Content",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show page title",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    }
+  ]
+}
+{% endschema %}
